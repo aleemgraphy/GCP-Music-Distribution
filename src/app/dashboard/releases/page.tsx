@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function ReleasesPage(){return <div><div className="flex items-center justify-between"><h1 className="text-3xl font-black">Releases</h1><Link href="/dashboard/releases/new" className="rounded-lg bg-[#153b5b] px-4 py-2 text-sm font-bold text-white">Submit release</Link></div><div className="mt-6 rounded-xl border border-dashed bg-white p-10 text-center text-slate-500">No releases yet.</div></div>}

@@ -1,0 +1,26 @@
+import { z } from "zod";
+
+export const releaseSubmissionSchema = z.object({
+  title: z.string().trim().min(1).max(255),
+  releaseType: z.enum(["single", "ep", "album"]),
+  primaryArtist: z.string().trim().min(1).max(255),
+  labelName: z.string().trim().max(255).optional(),
+  releaseDate: z.string().date().optional(),
+  primaryLanguage: z.string().trim().min(1).max(32),
+  territories: z.string().trim().min(1),
+  copyrightLine: z.string().trim().min(1).max(255),
+  coverDescription: z.string().trim().max(2000).optional(),
+  trackTitle: z.string().trim().min(1).max(255),
+  trackArtist: z.string().trim().min(1).max(255),
+  featuredArtists: z.string().trim().max(255).optional(),
+  genre: z.string().trim().min(1).max(128),
+  explicitContent: z.boolean(),
+  ownsMasters: z.boolean().refine(Boolean),
+  ownsComposition: z.boolean().refine(Boolean),
+  samplesCleared: z.boolean(),
+  featuredPermissions: z.boolean(),
+  artworkPermission: z.boolean().refine(Boolean),
+  noProhibitedContent: z.boolean().refine(Boolean),
+  thirdPartyDistributionNotice: z.boolean(),
+  agreementAccepted: z.boolean().refine(Boolean),
+});

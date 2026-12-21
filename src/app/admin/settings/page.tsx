@@ -1,0 +1,1 @@
+export default function SettingsAdminPage(){return <div><h1 className="text-3xl font-black">Settings</h1><div className="mt-6 rounded-xl border bg-white p-6 text-slate-600">Staff roles, audit log and integration configuration require live service credentials.</div></div>}

@@ -1,0 +1,1 @@
+export default function PackagesAdminPage(){return <div><h1 className="text-3xl font-black">Packages</h1><div className="mt-6 rounded-xl border bg-white p-6 text-slate-600">Draft package records must be created and approved before public checkout is enabled.</div></div>}

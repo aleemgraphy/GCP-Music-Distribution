@@ -1,0 +1,1 @@
+export default function SupportAdminPage(){return <div><h1 className="text-3xl font-black">Support queue</h1><div className="mt-6 rounded-xl border border-dashed bg-white p-10 text-center text-slate-500">No unresolved tickets.</div></div>}

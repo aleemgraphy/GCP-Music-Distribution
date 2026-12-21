@@ -1,0 +1,4 @@
+import type { Metadata } from "next";
+import { PublicShell } from "@/components/layout/public-shell";
+export const metadata: Metadata = { title: "Artist Services" };
+export default function ArtistServicesPage(){return <PublicShell><main className="mx-auto max-w-5xl px-5 py-16"><h1 className="text-5xl font-black">Build more than a release.</h1><p className="mt-6 text-lg text-slate-600">Branding, artist development and label support are available under separate written agreements.</p><div className="mt-10 grid gap-5 md:grid-cols-3">{["Artist development","Brand and visual direction","Label and catalogue support"].map(x=><article key={x} className="rounded-xl border p-6"><h2 className="font-bold">{x}</h2><p className="mt-3 text-slate-600">Scope, deliverables and fees are confirmed before work begins.</p></article>)}</div></main></PublicShell>}

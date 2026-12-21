@@ -1,0 +1,3 @@
+import { db } from "@/server/db";
+import { releases } from "@/server/db/schema";
+export default async function AdminReleasesPage(){const rows=db ? await db.select().from(releases).limit(50):[];return <div><h1 className="text-3xl font-black">Release review queue</h1>{rows.length===0?<div className="mt-6 rounded-xl border border-dashed bg-white p-10 text-center text-slate-500">No submissions to review.</div>:<div className="mt-6 space-y-3">{rows.map(r=><article key={r.id} className="rounded-xl border bg-white p-5"><p className="font-bold">{r.title}</p><p className="text-sm text-slate-500">{r.status}</p></article>)}</div>}</div>}

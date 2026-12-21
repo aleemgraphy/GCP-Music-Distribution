@@ -1,0 +1,1 @@
+export default function ArtistsAdminPage(){return <div><h1 className="text-3xl font-black">Artists</h1><div className="mt-6 rounded-xl border border-dashed bg-white p-10 text-center text-slate-500">Artist records appear after onboarding.</div></div>}

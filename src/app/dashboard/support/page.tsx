@@ -1,0 +1,1 @@
+export default function SupportPage(){return <div><h1 className="text-3xl font-black">Support</h1><div className="mt-6 rounded-xl border border-dashed bg-white p-10 text-center text-slate-500">No support tickets yet.</div></div>}

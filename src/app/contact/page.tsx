@@ -1,0 +1,4 @@
+import type { Metadata } from "next";
+import { PublicShell } from "@/components/layout/public-shell";
+export const metadata: Metadata = { title: "Contact" };
+export default function ContactPage(){return <PublicShell><main className="mx-auto max-w-3xl px-5 py-16"><h1 className="text-5xl font-black">Talk to G-C-P.</h1><form className="mt-8 space-y-4 rounded-2xl border p-6"><label className="block font-bold">Name<input className="mt-2 w-full rounded-lg border px-4 py-3" name="name"/></label><label className="block font-bold">Email<input className="mt-2 w-full rounded-lg border px-4 py-3" type="email" name="email"/></label><label className="block font-bold">Message<textarea className="mt-2 min-h-32 w-full rounded-lg border px-4 py-3" name="message"/></label><button className="rounded-lg bg-[#f28b24] px-5 py-3 font-bold text-white" type="submit">Send enquiry</button></form></main></PublicShell>}

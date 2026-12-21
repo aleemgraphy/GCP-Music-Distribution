@@ -1,0 +1,1 @@
+export default function PaymentsAdminPage(){return <div><h1 className="text-3xl font-black">Payment proofs</h1><div className="mt-6 rounded-xl border border-dashed bg-white p-10 text-center text-slate-500">No payment proofs pending review.</div></div>}
