@@ -26,3 +26,7 @@ const allowed: Record<ReleaseStatus, ReleaseStatus[]> = {
 export function canTransitionRelease(from: ReleaseStatus, to: ReleaseStatus) {
   return allowed[from].includes(to);
 }
+
+export function getAllowedReleaseTransitions(from: ReleaseStatus) {
+  return allowed[from];
+}
