@@ -9,8 +9,6 @@ vi.mock("server-only", () => ({}));
 vi.mock("resend", () => ({
   Resend: class {
     emails = { send: mocks.send };
-
-    constructor(_apiKey: string) {}
   },
 }));
 vi.mock("@sentry/nextjs", () => ({
