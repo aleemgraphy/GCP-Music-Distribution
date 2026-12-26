@@ -14,7 +14,12 @@ const clerkMiddlewareHandler = clerkMiddleware(async (auth, request) => {
 });
 
 export function proxy(request: NextRequest, event: NextFetchEvent) {
-  if (!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY) return NextResponse.next();
+  if (!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY) {
+    if (process.env.NODE_ENV === "production" && protectedRoutes(request)) {
+      return new NextResponse("Authentication is not configured.", { status: 503 });
+    }
+    return NextResponse.next();
+  }
   return clerkMiddlewareHandler(request, event);
 }
 

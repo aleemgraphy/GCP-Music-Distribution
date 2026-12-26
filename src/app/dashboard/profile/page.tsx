@@ -1,15 +1,37 @@
-export default function ProfilePage() {
+import { eq } from "drizzle-orm";
+import { ArtistProfileForm } from "@/features/artists/artist-profile-form";
+import { requireUser } from "@/server/auth/current-user";
+import { db } from "@/server/db";
+import { artistProfiles } from "@/server/db/schema";
+
+export const instant = false;
+
+export default async function ProfilePage() {
+  if (!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY || !process.env.CLERK_SECRET_KEY) {
+    return <ProfileSetupNotice>Configure Clerk sign-in to manage your profile.</ProfileSetupNotice>;
+  }
+  if (!db) return <ProfileSetupNotice>Configure the Neon database to manage your profile.</ProfileSetupNotice>;
+
+  const user = await requireUser();
+  const profile = await db.query.artistProfiles.findFirst({
+    where: eq(artistProfiles.userId, user.id),
+  });
+
   return (
     <div>
       <h1 className="text-3xl font-black">Artist profile</h1>
-      <form className="mt-6 grid gap-5 rounded-xl border bg-white p-6 md:grid-cols-2">
-        <label>Legal name<input className="mt-2 w-full rounded-lg border px-4 py-3" name="legalName" /></label>
-        <label>Artist name<input className="mt-2 w-full rounded-lg border px-4 py-3" name="artistName" required /></label>
-        <label>Email<input className="mt-2 w-full rounded-lg border px-4 py-3" name="email" type="email" /></label>
-        <label>Phone<input className="mt-2 w-full rounded-lg border px-4 py-3" name="phone" /></label>
-        <label>Country<select className="mt-2 w-full rounded-lg border px-4 py-3" name="country"><option value="UG">Uganda</option><option value="KE">Kenya</option><option value="TZ">Tanzania</option></select></label>
-        <button className="h-12 self-end rounded-lg bg-[#153b5b] px-5 font-bold text-white" type="submit">Save profile</button>
-      </form>
+      <p className="mt-2 text-slate-600">Keep your artist details up to date for release submissions.</p>
+      <ArtistProfileForm
+        artistName={profile?.artistName ?? ""}
+        legalName={profile?.legalName ?? ""}
+        phone={profile?.phone ?? ""}
+        country={profile?.country ?? "UG"}
+        email={user.email}
+      />
     </div>
   );
+}
+
+function ProfileSetupNotice({ children }: { children: React.ReactNode }) {
+  return <div className="rounded-xl border bg-white p-6 text-slate-600" role="status">{children}</div>;
 }

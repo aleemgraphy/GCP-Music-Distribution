@@ -7,10 +7,19 @@ Clerk, Neon PostgreSQL, Drizzle ORM and Cloudflare R2.
 
 1. Install Node.js 20.9+ and pnpm.
 2. Copy `.env.example` to `.env.local`.
-3. Configure Clerk, Neon and R2 credentials.
+3. Configure Clerk, Neon, Cloudflare R2, Resend and Sentry credentials in `.env.local`.
+   Resend requires a verified sending domain; Sentry is optional until a DSN is set.
+   Configure the R2 bucket CORS policy to allow `PUT` from the app's local and
+   production origins with the `Content-Type` request header; browser uploads use
+   short-lived presigned URLs.
 4. Run `pnpm install`.
 5. Run `pnpm db:migrate`.
-6. Run `pnpm dev`.
+6. For synthetic development records, set `SEED_DEMO_DATA=true` and run `pnpm db:seed`.
+   The seed command accepts only the `gcp_music_distribution` Neon database and
+   refuses to run in production. Its sample email addresses use the reserved
+   `.invalid` domain. In PowerShell: `$env:SEED_DEMO_DATA = "true"; pnpm db:seed;
+   Remove-Item Env:SEED_DEMO_DATA`.
+7. Run `pnpm dev`.
 
 ## Checks
 
